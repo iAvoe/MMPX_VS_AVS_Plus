@@ -207,7 +207,7 @@ VS_EXTERNAL_API(void) VapourSynthPluginInit2(VSPlugin* plugin, const VSPLUGINAPI
         "mmpx.MMPX",
         "mmpx",
         "MMPX - 2x pixel-art upscaling filter (RGB, direct YUV, Gray; AVX2/AVX/NEON)",
-        VS_MAKE_VERSION(1, 1),
+        VS_MAKE_VERSION(0, 1),
         VAPOURSYNTH_API_VERSION,
         0,
         plugin);

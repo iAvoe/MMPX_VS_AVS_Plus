@@ -1,7 +1,7 @@
 project('MMPX', 'cpp',
   default_options : ['buildtype=release', 'b_ndebug=if-release', 'cpp_std=c++17'],
   meson_version : '>=0.64.0',
-  version : '1.1'
+  version : '0.1'
 )
 
 # One plugin binary for AviSynth+ (AvisynthPluginInit3) and VapourSynth API 4
