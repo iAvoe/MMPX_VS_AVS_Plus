@@ -47,7 +47,13 @@ if host_machine.system() == 'darwin'
   module_kwargs += {'name_suffix' : 'dylib'}
 endif
 
-install_dir = join_paths(get_option('prefix'), get_option('libdir'), 'vapoursynth')
+if get_option('python_package')
+  # Same layout as the VapourSynth PyPI package autoloads from: site-packages/vapoursynth/plugins
+  py = import('python').find_installation(pure : false)
+  install_dir = join_paths(py.get_install_dir(), 'vapoursynth', 'plugins')
+else
+  install_dir = join_paths(get_option('prefix'), get_option('libdir'), 'vapoursynth')
+endif
 
 hosts = get_option('hosts')
 if host_machine.system() == 'windows' and cpu == 'aarch64'

@@ -37,3 +37,29 @@ meson setup build
 meson compile -C build
 meson test -C build --print-errorlogs
 ```
+
+### Pip wheel (VapourSynth autoload)
+```bash
+python -m pip install build
+python -m build --wheel
+```
+
+The wheel (meson-python backend, defined in `pyproject.toml`) installs the plugin into
+`site-packages/vapoursynth/plugins`, where VapourSynth autoloads it. On Windows run this from
+a Developer Command Prompt so Meson picks MSVC: the AviSynth+ ABI requires MSVC, and a
+MinGW-built plugin additionally drags in `libstdc++`/`libgcc` at load time.
+
+## Files
+
+| Name                                                                       | Description                                                                                                                 |
+|----------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|
+| `MMPX.fx`                                                                  | ReShade 4 shader reference                                                                                                  |
+| `src/mmpx_core.h` / `src/mmpx_core.cpp`                                    | Host-agnostic 16-bit core: matrix/fixed-point math, LUT, HSL lightness preservation, parameter parsing, strided pixel loops |
+| `src/mmpx_avs.cpp`                                                         | AviSynth+ frontend: normalization wrapper, frame-property parsing, `AvisynthPluginInit3`                                    |
+| `src/mmpx_vs.cpp`                                                          | VapourSynth API v4 frontend: parameter parsing, built-in `resize.Point` chain, frame handling, `VapourSynthPluginInit2`     |
+| `src/mmpx_simd.h` / `src/mmpx_simd.cpp`                                    | SIMD kernel interface, CPU detection and level selection                                                                    |
+| `src/mmpx_x86_kernel.inl`, `src/mmpx_x86_avx.cpp`, `src/mmpx_x86_avx2.cpp` | x86-64 row kernels: one source built as AVX and as AVX2                                                                     |
+| `src/mmpx_neon.cpp`                                                        | AArch64 NEON row kernels                                                                                                    |
+| `meson.build`, `meson_options.txt`, `pyproject.toml`                       | Build and Python wheel definition                                                                                           |
+| `test/`                                                                    | Core, VapourSynth and AviSynth+ tests of the SIMD levels                                                                    |
+| `avisynth.h` / `avs`                                                       | Avisynth+ 3.7.5 headers and dependencies                                                                                    |
