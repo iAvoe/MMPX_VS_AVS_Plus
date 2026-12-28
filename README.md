@@ -2,9 +2,27 @@
 
 Dual-host C++17 port of **MMPX** (Morgan McGuire & Mara Gagiu, 2020, MIT License) 2x pixel-art upscaling filter, transcribed from the ReShade 4 `MMPX.fx` shader.
 
-A single compiled plugin binary exports both:
-- **AviSynth+**: `AvisynthPluginInit3` → `MMPX(clip, opt=0)`
-- **VapourSynth API 4**: `VapourSynthPluginInit2` → `core.mmpx.MMPX(clip, opt=0)`
+## Usage
+
+Only 2x zoom is implemented so far, so the parameters are simply:
+
+**AviSynth+**
+```c
+MMPX(clip, opt=0)
+```
+OR:
+```c
+MMPX()
+```
+
+**VapourSynth**
+```python
+clip = core.mmpx.MMPX(clip, opt=0)
+```
+OR:
+```python
+clip = core.mmpx.MMPX(clip)
+```
 
 ## Supported Pixel Formats
 
