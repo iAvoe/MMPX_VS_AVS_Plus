@@ -1,0 +1,2 @@
+option('hosts', type : 'combo', choices : ['both', 'avs', 'vs'], value : 'both',
+  description : 'Host entry points to build: AviSynth+ and VapourSynth, or only one of them')
